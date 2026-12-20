@@ -827,7 +827,9 @@ curl -s "$API/v1/events/7a1f3c5e-9b2d-4e6f-8a0c-1d2e3f4a5b6c/promo-codes" -H "Au
 
 Prices a code for the caller against a ticket type without redeeming
 it. `400` with a reason when the code is unknown, inactive, expired,
-exhausted or already used by the caller.
+exhausted or already used by the caller. This is currently a preview only:
+`purchase_primary` still charges the tier price until the on-chain discount
+mechanism in [ADR-0004](adr/0004-discounts-reach-the-chain.md) lands.
 
 | field | type | rules |
 |---|---|---|
@@ -1223,7 +1225,7 @@ The buyer signs with their own wallet.
 |---|---|---|
 | `ticketTypeId` | string | required, UUID |
 | `seat` | string | optional, same rules as issue |
-| `promoCode` | string | optional, 3 to 32 characters; priced at build time, redeemed after confirm |
+| `promoCode` | string | optional, 3 to 32 characters; validated at build and confirm, redeemed after confirm. On-chain price reduction is specified in [ADR-0004](adr/0004-discounts-reach-the-chain.md) |
 
 ```bash
 curl -s -X POST "$API/v1/tickets/purchase" \

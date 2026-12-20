@@ -87,13 +87,15 @@ sequenceDiagram
     API-->>Client: 201 Ticket
 ```
 
-### Purchase (attendee buys at face value)
+### Purchase (attendee buys at the organizer's tier price)
 
-The buyer is the transaction source, so the buyer's wallet signs and
-the payment settles inside the same contract call that creates the
-ticket. A promo code, when supplied, is validated at build time to
-compute the discounted price and redeemed only after the chain
-confirms.
+The buyer is the transaction source, so the buyer's wallet signs and the
+payment settles inside the same contract call that creates the ticket. The
+contract charges the organizer's tier price itself; no price is passed in the
+call (#127). A promo code, when supplied, is validated at build and confirm
+time and redeemed only after the chain confirms. Today it gates hidden ticket
+types and records the redemption; how it will reduce the on-chain price is
+decided in [ADR-0004](adr/0004-discounts-reach-the-chain.md).
 
 ```mermaid
 sequenceDiagram
@@ -110,9 +112,8 @@ sequenceDiagram
     API->>API: assert capacity, event published, buyer wallet connected
     opt promoCode present
         API->>Postgres: validate code (active, not expired, redemptions left, not used by buyer)
-        API->>API: price = discountedPrice
     end
-    API->>Stellar: buildPurchasePrimaryTx(buyer, chainEventId, tier, seat, price)
+    API->>Stellar: buildPurchasePrimaryTx(buyer, chainEventId, tier, seat)
     Stellar->>RPC: getAccount(buyer)
     Stellar->>RPC: prepareTransaction(purchase_primary call)
     Stellar-->>API: unsigned XDR

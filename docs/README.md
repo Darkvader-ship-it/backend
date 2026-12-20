@@ -1,6 +1,7 @@
 # Docs index
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — module layout, the non-custodial write path, and sequence diagrams for the ticket lifecycle
+- [ADR-0004: Discounts reach the chain](adr/0004-discounts-reach-the-chain.md) — why promo code discounts are enforced by the contract, not the API (ADR index: [adr/README.md](adr/README.md))
 - [API.md](API.md) — every endpoint with request fields, curl and response examples
 - [DATABASE.md](DATABASE.md) — schema and migrations
 - [TESTING.md](TESTING.md) — test suite notes, the StellarService contract-mock harness

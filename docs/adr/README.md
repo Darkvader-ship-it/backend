@@ -10,6 +10,7 @@ would defend and one we merely inherited.
 | [0001](0001-non-custodial-wallet-signature.md) | Non-custodial: the API never holds a user's key | Accepted |
 | [0002](0002-postgres-as-cache-of-chain-state.md) | Postgres is a cache of chain state, not the source of truth | Accepted |
 | [0003](0003-bigint-as-decimal-string.md) | 64-bit chain values cross the wire as decimal strings | Accepted |
+| [0004](0004-discounts-reach-the-chain.md) | Discounts reach the chain as on-chain promo codes, not backend prices | Proposed |
 
 ## Format
 
